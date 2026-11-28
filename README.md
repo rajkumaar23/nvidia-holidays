@@ -68,6 +68,9 @@ nvidia.com time-off page
   so redeploys are no-ops and diffs are reviewable.
 - **Failure-safe** — if the scrape or a sanity check fails, the workflow fails
   *before* deploying and the last good feed stays live.
+- **Deploy retries** — `actions/deploy-pages` intermittently misses the
+  artifact it just uploaded (eventually-consistent artifact API), so the
+  deploy step re-attempts twice with a short delay before failing the run.
 - **Structure-change alarm** — if NVIDIA redesigns the page, the scraper fails
   loudly (`ErrNoHolidays`) instead of publishing an empty calendar; you get an
   email from Actions and a green-feed stays serving.

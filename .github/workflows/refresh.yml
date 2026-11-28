@@ -70,5 +70,45 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
-      - id: deployment
+
+      # GitHub's artifact metadata API is eventually consistent: deploy-pages
+      # intermittently sees "Found 0 artifact(s)" seconds after a successful
+      # upload (e.g. run 46186224572). Re-attempting the deploy is safe — same
+      # run, same artifact — so retry twice with a propagation delay before
+      # failing the run.
+      - name: Deploy to Pages
+        id: deploy-1
+        continue-on-error: true
         uses: actions/deploy-pages@v5
+
+      - name: Wait for artifact metadata to propagate
+        if: steps.deploy-1.outcome == 'failure'
+        run: sleep 15
+
+      - name: Deploy to Pages (retry 1)
+        id: deploy-2
+        if: steps.deploy-1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait for artifact metadata to propagate
+        if: steps.deploy-1.outcome == 'failure' && steps.deploy-2.outcome == 'failure'
+        run: sleep 15
+
+      - name: Deploy to Pages (retry 2)
+        id: deploy-3
+        if: steps.deploy-1.outcome == 'failure' && steps.deploy-2.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+
+      # The environment URL below reads steps.deployment.outputs.page_url;
+      # surface it from whichever attempt succeeded.
+      - name: Expose deployment output
+        id: deployment
+        env:
+          URL_1: ${{ steps.deploy-1.outputs.page_url }}
+          URL_2: ${{ steps.deploy-2.outputs.page_url }}
+          URL_3: ${{ steps.deploy-3.outputs.page_url }}
+        run: |
+          for u in "$URL_1" "$URL_2" "$URL_3"; do
+            if [ -n "$u" ]; then echo "page_url=$u" >> "$GITHUB_OUTPUT"; break; fi
+          done
