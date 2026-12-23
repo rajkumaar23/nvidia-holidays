@@ -1,5 +1,11 @@
 # NVIDIA Holidays & Free Days
 
+[![Landing page](https://img.shields.io/badge/Live-nv--holidays.rajkumaar.co.in-green)](https://nv-holidays.rajkumaar.co.in/)
+[![Refresh workflow](https://github.com/rajkumaar23/nvidia-holidays/actions/workflows/refresh.yml/badge.svg)](https://github.com/rajkumaar23/nvidia-holidays/actions/workflows/refresh.yml)
+![Go 1.27](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)
+[![ICS feed](https://img.shields.io/badge/Feed-ICS-1E88E5)](https://nv-holidays.rajkumaar.co.in/nvidia-holidays.ics)
+[![License MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 > **⚠️ Unofficial community project — not affiliated with, endorsed by, or sponsored by
 > NVIDIA Corporation.** NVIDIA® is a registered trademark of NVIDIA Corporation.
 > The data source is NVIDIA's public benefits page; if the two ever disagree, NVIDIA wins.
@@ -13,6 +19,10 @@
 
 - 📅 **Landing page:** https://nv-holidays.rajkumaar.co.in/
 - 🔗 **Feed URL:** `https://nv-holidays.rajkumaar.co.in/nvidia-holidays.ics`
+
+<a href="https://nv-holidays.rajkumaar.co.in/">
+  <img src="docs/banner.png" alt="NV-Holidays unofficial NVIDIA US holidays and Free Days calendar feed landing-page banner" width="1000" />
+</a>
 
 ## Subscribe
 
